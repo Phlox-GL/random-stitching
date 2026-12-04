@@ -2,9 +2,9 @@
 Phlox workflow in [calcit-js](https://github.com/Quamolit/phlox.calcit)
 ----
 
-### Calcit 0.53.0 升级
+### Calcit 0.58.2 升级
 
-请同步更新 Calcit CLI 和 `@calcit/procs`，重新安装、构建并刷新页面。40×40 网格、16 种方向和五种模式沿用现有随机公式。模块使用正式 Phlox 0.13.4 和 Touch Control 0.0.51。
+请同步更新 Calcit CLI 和 `@calcit/procs`，重新安装、构建并刷新页面。40×40 网格、16 种方向和五种模式沿用现有随机公式。模块使用正式 Phlox 0.13.5 和 Touch Control 0.0.51。
 
 五个按钮直接派发携带 `CellState` 的具名 `Op`，`Store` 直接保存当前图案状态。移除页面未使用的通用游标事件、计数、键盘开关和存档恢复入口。维护下游分支时，如果曾使用这些模板入口，需要在自己的应用中补充对应状态和操作。
 
