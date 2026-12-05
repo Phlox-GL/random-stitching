@@ -2,6 +2,10 @@
 Phlox workflow in [calcit-js](https://github.com/Quamolit/phlox.calcit)
 ----
 
+### Calcit 0.60.1 使用者影响
+
+请配对正式 Calcit 和 `@calcit/procs` 0.60.1，重新安装依赖并构建；源码、界面及交互保持不变。
+
 ### Calcit 0.58.2 升级
 
 请同步更新 Calcit CLI 和 `@calcit/procs`，重新安装、构建并刷新页面。40×40 网格、16 种方向和五种模式沿用现有随机公式。模块使用正式 Phlox 0.13.5 和 Touch Control 0.0.51。
