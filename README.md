@@ -2,6 +2,10 @@
 Phlox workflow in [calcit-js](https://github.com/Quamolit/phlox.calcit)
 ----
 
+### Calcit 0.61.0 使用者影响
+
+请配对正式 Calcit 和 `@calcit/procs` 0.61.0，重新安装依赖并构建；界面及交互保持不变。
+
 ### Calcit 0.60.1 使用者影响
 
 请配对正式 Calcit 和 `@calcit/procs` 0.60.1，重新安装依赖并构建；源码、界面及交互保持不变。

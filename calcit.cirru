@@ -172,7 +172,7 @@
           :examples $ []
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :js-ffi :state)
         'main! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn main! () (load-console-formatter!)
+          :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
             whenFontsReady $ fn (font) (render-app!)
             add-watch! *store :change $ fn (store prev) (render-app!)
             println "|App Started"
