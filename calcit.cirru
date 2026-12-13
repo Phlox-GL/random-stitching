@@ -52,36 +52,56 @@
                   ->
                     range $ .unwrap $ get pen-options :size
                     map $ fn (idx)
-                      [] idx $ create-list :container
+                      phlox.core/child-pair idx $ create-list :container
                         {} $ :position $ [] 0
                           * (* unit) idx
                         ->
                           range $ .unwrap $ get pen-options :size
                           map $ fn (j)
-                            [] j $ comp-cell idx j
+                            phlox.core/child-pair j $ comp-cell idx j
                               [] (* j unit) 10
                               :base state
                               :range state
                 comp-button $ {} (:text |Square)
                   :position $ [] -240 -280
                   :on-pointertap $ fn (e d!)
-                    d! $ app.schema/Op :cell-state $ CellState :v (rand-int 100) :base 0 :range 4
+                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    d! :cell-state $ {}
+                      :v $ rand-int 100
+                      :base 0
+                      :range 4
                 comp-button $ {} (:text |Rhombus)
                   :position $ [] -240 -320
                   :on-pointertap $ fn (e d!)
-                    d! $ app.schema/Op :cell-state $ CellState :v (rand-int 100) :base 4 :range 4
+                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    d! :cell-state $ {}
+                      :v $ rand-int 100
+                      :base 4
+                      :range 4
                 comp-button $ {} (:text |Mixed)
                   :position $ [] -240 -240
                   :on-pointertap $ fn (e d!)
-                    d! $ app.schema/Op :cell-state $ CellState :v (rand-int 100) :base 0 :range 8
+                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    d! :cell-state $ {}
+                      :v $ rand-int 100
+                      :base 0
+                      :range 8
                 comp-button $ {} (:text |Longer)
                   :position $ [] -240 -160
                   :on-pointertap $ fn (e d!)
-                    d! $ app.schema/Op :cell-state $ CellState :v (rand-int 100) :base 8 :range 4
+                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    d! :cell-state $ {}
+                      :v $ rand-int 100
+                      :base 8
+                      :range 4
                 comp-button $ {} (:text |Random)
                   :position $ [] -240 -200
                   :on-pointertap $ fn (e d!)
-                    d! $ app.schema/Op :cell-state $ CellState :v (rand-int 100) :base 0 :range 16
+                    hint-fn $ Fn phlox.schema/PhloxPropValue phlox.schema/PhloxDispatch (-> Unit) (:features :io :js-ffi :state)
+                    d! :cell-state $ {}
+                      :v $ rand-int 100
+                      :base 0
+                      :range 16
           :examples $ []
           :schema $ quote $ Fn CellState (-> phlox.schema/PhloxElement) (:features :state)
         'pen-options $ %{} 'CodeEntry (:doc |)
@@ -165,15 +185,34 @@
         'dispatch! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch! (op)
             when dev? $ println |dispatch! op
-            reset! *store $ updater @*store op
-              decode-map-as (shortid/generate) 'String
-              decode-map-as (js/Date.now) 'Number
+            match op
+              (:op op-tag data-opt)
+                match op-tag
+                  :cell-state $ match data-opt
+                    (:some d)
+                      match (phlox.util/val->map d)
+                        (:some m)
+                          let
+                              cell $ schema/CellState :v (phlox.util/prop-number-or m :v 0) :base (phlox.util/prop-number-or m :base 0) :range $ phlox.util/prop-number-or m :range 4
+                            reset! *store $ updater @*store (schema/Op :cell-state cell)
+                              decode-map-as (shortid/generate) 'String
+                              decode-map-as (js/Date.now) 'Number
+                        (:none) &unit
+                    (:none) &unit
+                  _ &unit
+              (:states _ _) &unit
             , &unit
           :examples $ []
-          :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :js-ffi :state)
+          :schema $ quote $ Fn phlox.schema/PhloxOp (-> Unit) (:features :io :js-ffi :state)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
-            whenFontsReady $ fn (font) (render-app!)
+            let
+                on-fonts-ready $ js-cast whenFontsReady $ Fn
+                  Fn JsObject (-> Unit) (:features :io :js-ffi :state)
+                  -> Unit
+              on-fonts-ready $ fn (font)
+                hint-fn $ Fn JsObject (-> Unit) (:features :io :js-ffi :state)
+                render-app!
             add-watch! *store :change $ fn (store prev) (render-app!)
             println "|App Started"
           :examples $ []
